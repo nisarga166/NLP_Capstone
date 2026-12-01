@@ -12,6 +12,6 @@ st.title("Signal Desk")
 headline = st.text_input("News headline")
 
 if headline:
-    for r in clf(headline):
+    for r in clf([headline])[0]:
         st.write(f"**{r['label']}**: {r['score']*100:.1f}%")
         st.progress(r["score"])
